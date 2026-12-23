@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d2430">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffbd35' d='M1 7h30l-5 7H6zm6 10h18l-9 10z'/%3E%3C/svg%3E">
+  <title>Aurora · Rescue Squadron</title>
+  <script type="module" crossorigin src="./assets/index-CFGpo2XT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BiI1IMhR.css">
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-eco" viewBox="0 0 24 24"><path d="M6 17C0 5 16 6 21 3c0 11-2 20-13 15m-5 3 12-11"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="m3 18 9-9q-1-8 7-7l-4 4 3 3 4-4q1 8-7 7l-9 9q-5 2-3-3Z"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-14 7 7-7 7" stroke-width="3.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+      <symbol id="i-armor" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 9 3c0 10-2 13-9 17C5 18 3 15 3 5z"/></symbol>
+      <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 21h12m-10 0V3h9v18m0-10h2q2 0 2 2v3q0 3 3 1V8l-3-3M5 10h9"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M30 2c-7 0-10 1-13 4l-6 7-7 1-3 4 8 1 4 4 1 8 4-3 1-7 7-6c3-3 4-6 4-13ZM8 22l2 2-8 6z"/><path d="m17 6 9 9" stroke="#142d37"/></symbol>
+      <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m2 10 10-7 10 7v11H2zM6 21V11h12v10m-12-6h12"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="m12 1 3.4 7 7.6 1-5.5 5.4 1.3 7.6-6.8-3.6L5.2 22l1.3-7.6L1 9l7.6-1z"/></symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8q-4 4 0 8m8-8q4 4 0 8M5 5q-7 7 0 14M19 5q7 7 0 14"/></symbol>
+    </defs>
+  </svg>
+  <main id="game" data-stage="loading" aria-label="Aurora">
+    <div id="view" tabindex="-1"></div>
+    <div class="vignette"></div>
+    <div class="brand">
+      <svg viewBox="0 0 72 46" aria-hidden="true">
+        <path fill="currentColor" d="M0 7h19l4 8H6zm8 11h16l4 8H14zm9 11h12l4 8h-9zM72 7H53l-4 8h17zm-8 11H48l-4 8h14zm-9 11H43l-4 8h9z"/>
+        <path fill="currentColor" fill-rule="evenodd" d="M36 0 49 7 36 39 23 7zm-2 8v4h-4v4h4v4h4v-4h4v-4h-4V8z"/>
+      </svg>
+      <div>Aurora<small>Rescue Squadron</small></div>
+    </div>
+    <div class="options">
+      <button id="eco" class="square" title="Power saver" aria-label="Power saver" aria-pressed="false" hidden><svg><use href="#i-eco"/></svg></button>
+    </div>
+    <div id="hud" hidden>
+      <div id="hit-flash"></div>
+      <section class="telemetry">
+        <div class="resources">
+          <span class="armor"><svg><use href="#i-armor"/></svg><progress id="armor" max="100" value="100" aria-label="Armor"></progress><output id="armor-value">100</output></span>
+          <span class="fuel"><svg><use href="#i-fuel"/></svg><progress id="fuel" max="100" value="100" aria-label="Fuel"></progress><output id="fuel-value">100</output></span>
+        </div>
+        <div class="taskline"><span id="count"></span><strong id="order"></strong></div>
+      </section>
+      <div id="indicators" aria-hidden="true"></div>
+      <div id="target" hidden></div>
+      <div id="warning" role="alert" hidden></div>
+      <div id="radio" role="status" hidden><b>Mira</b><span></span></div>
+      <div id="tutorial" hidden><i></i><span></span></div>
+      <div id="pickup" hidden><span id="pickup-label"></span><progress id="pickup-progress" max="1" value="0"></progress></div>
+      <div id="map"><canvas id="radar" width="320" height="264"></canvas><div class="payload"><svg><use href="#i-rocket"/></svg><output id="ammo"></output> · AUTO</div></div>
+      <div id="joystick" hidden><div id="stick"></div></div>
+    </div>
+    <section id="overlay" aria-labelledby="overlay-title">
+      <div id="brief">
+        <div id="overlay-kicker" class="kicker">Aurora</div>
+        <h1 id="overlay-title">Preparing<br>for flight</h1>
+        <div id="awards" hidden></div>
+        <p id="overlay-copy">Starting Kestrel-S7 engines…</p>
+        <div id="stats" hidden></div>
+        <div id="tactical" hidden>
+          <canvas id="chart" width="760" height="620"></canvas>
+          <div id="legend"></div>
+        </div>
+        <div class="actions">
+          <button id="action" disabled><span>Loading</span><svg><use href="#i-next"/></svg></button>
+          <button id="mods" hidden><svg><use href="#i-wrench"/></svg>Modules</button>
+          <button id="retry" class="square" title="Retry flight" aria-label="Retry flight" hidden><svg><use href="#i-retry"/></svg></button>
+          <button id="hangar" class="square" title="Select flight" aria-label="Select flight" hidden><svg><use href="#i-home"/></svg></button>
+        </div>
+        <div id="how">Drag to fly · Release to hover · Hold still to pause</div>
+        <div id="best" hidden></div>
+      </div>
+      <section id="workshop" aria-label="Equipment Kestrel-S7" hidden>
+        <div class="kicker">Kestrel-S7</div>
+        <h2>Choose a module</h2>
+        <div id="modules"></div>
+        <button id="apply">Done <svg><use href="#i-next"/></svg></button>
+      </section>
+      <figure id="journey" hidden>
+        <figcaption class="row-title"><span>Your route</span><b id="route-count"></b></figcaption>
+        <canvas id="route" width="760" height="620" aria-label="Flight path and completed objectives"></canvas>
+        <div id="route-summary"></div>
+      </figure>
+      <div id="hangar-tools" hidden>
+        <div class="itinerary">
+          <div class="row-title"><span>Flights</span><b id="score"></b></div>
+          <nav id="flights" aria-label="Select flight"></nav>
+        </div>
+        <div class="livery">
+          <div class="row-title"><span>Kestrel-S7</span><b id="paint-name"></b></div>
+          <div id="paints" aria-label="Helicopter paint"></div>
+        </div>
+      </div>
+      <div id="storage" hidden>Progress lasts until you reload this page</div>
+    </section>
+    <div id="toast" role="status" hidden></div>
+    <aside id="recover" role="alert" hidden>
+      <strong>Restoring graphics…</strong>
+      <span>If the display stays blank, reload to restart the flight.</span>
+      <button id="reload">Reload</button>
+    </aside>
+    <noscript>Enable JavaScript.</noscript>
+  </main>
+</body>
+</html>
